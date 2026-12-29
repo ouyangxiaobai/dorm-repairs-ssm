@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>  
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" 
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- 配置Mabatis映射文件 -->
+<mapper namespace="com.dao.TopicDAO">
+	<resultMap type="topic" id="topicMap">
+		<id property="topicid" column="topicid" />
+		<result property="brokenid" column="brokenid" />
+		<result property="usersid" column="usersid" />
+		<result property="employid" column="employid" />
+		<result property="num" column="num" />
+		<result property="contents" column="contents" />
+		<result property="addtime" column="addtime" />
+		<result property="bno" column="bno" />
+		<result property="realname" column="realname" />
+		<result property="employname" column="employname" />
+	</resultMap>
+	<!-- 插入语句 DAO通过id调用此配置 -->
+	<insert id="insertTopic" parameterType="topic">  
+		insert into topic(topicid  , brokenid  , usersid  , employid  , num  , contents  , addtime ) values(#{topicid}  , #{brokenid}   , #{usersid}   , #{employid}   , #{num}   , #{contents}   , #{addtime} )
+	</insert>
+	<!-- 更新语句 DAO通过id调用此配置 -->
+		<update id="updateTopic" parameterType="topic">
+update topic set  brokenid=#{brokenid}  , usersid=#{usersid}  , employid=#{employid}  , num=#{num}  , contents=#{contents}  , addtime=#{addtime}  where topicid=#{topicid}
+	</update>
+	<!-- 按主键删除 DAO通过id调用此配置 -->
+	<delete id="deleteTopic" parameterType="String">
+		delete from topic where topicid = #{topicid}
+	</delete>
+	<!-- 查询全部信息 DAO通过id调用此配置  -->
+	<select id="getAllTopic" resultMap="topicMap">
+select a.* , b.bno , c.realname , d.employname  from topic a , broken b , users c , employ d  where 1=1 and a.brokenid = b.brokenid and a.usersid = c.usersid and a.employid = d.employid  order by topicid desc
+	</select>
+
+	<!-- 按主键查询 DAO通过id调用此配置  -->
+	<select id="getTopicById" parameterType="String" resultMap="topicMap">
+select a.* , b.bno , c.realname , d.employname  from topic a , broken b , users c , employ d  where 1=1 and a.brokenid = b.brokenid and a.usersid = c.usersid and a.employid = d.employid and topicid=#{topicid} order by topicid desc
+	</select>
+	<!-- 按条件精确查询 DAO通过id调用此配置  -->
+	<select id="getTopicByCond" parameterType="topic" resultMap="topicMap">
+select a.* , b.bno , c.realname , d.employname  from topic a , broken b , users c , employ d  where 1=1 and a.brokenid = b.brokenid and a.usersid = c.usersid and a.employid = d.employid 
+		<if test="brokenid != null and '' != brokenid">
+			and a.brokenid = #{brokenid}  
+		</if>
+		<if test="usersid != null and '' != usersid">
+			and a.usersid = #{usersid}  
+		</if>
+		<if test="employid != null and '' != employid">
+			and a.employid = #{employid}  
+		</if>
+		<if test="num != null and '' != num">
+			and a.num = #{num}  
+		</if>
+		<if test="contents != null and '' != contents">
+			and a.contents = #{contents}  
+		</if>
+		<if test="addtime != null and '' != addtime">
+			and a.addtime = #{addtime}  
+		</if>
+	</select>
+	<!-- 按条件模糊查询 DAO通过id调用此配置  -->
+	<select id="getTopicByLike" parameterType="topic" resultMap="topicMap">
+select a.* , b.bno , c.realname , d.employname  from topic a , broken b , users c , employ d  where 1=1 and a.brokenid = b.brokenid and a.usersid = c.usersid and a.employid = d.employid 
+		<if test="brokenid != null and '' != brokenid">
+			and b.bno like CONCAT('%', CONCAT(#{brokenid}, '%'))
+		</if>
+		<if test="usersid != null and '' != usersid">
+			and c.realname like CONCAT('%', CONCAT(#{usersid}, '%'))
+		</if>
+		<if test="employid != null and '' != employid">
+			and d.employname like CONCAT('%', CONCAT(#{employid}, '%'))
+		</if>
+		<if test="num != null and '' != num">
+			and a.num like CONCAT('%', CONCAT(#{num}, '%'))
+		</if>
+		<if test="contents != null and '' != contents">
+			and a.contents like CONCAT('%', CONCAT(#{contents}, '%'))
+		</if>
+		<if test="addtime != null and '' != addtime">
+			and a.addtime like CONCAT('%', CONCAT(#{addtime}, '%'))
+		</if>
+	</select>
+</mapper>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>  
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" 
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- 配置Mabatis映射文件 -->
+<mapper namespace="com.dao.BuildingsDAO">
+	<resultMap type="buildings" id="buildingsMap">
+		<id property="buildingsid" column="buildingsid" />
+		<result property="buildingsname" column="buildingsname" />
+		<result property="manager" column="manager" />
+		<result property="contact" column="contact" />
+		<result property="addtime" column="addtime" />
+		<result property="memo" column="memo" />
+	</resultMap>
+	<!-- 插入语句 DAO通过id调用此配置 -->
+	<insert id="insertBuildings" parameterType="buildings">  
+		insert into buildings(buildingsid  , buildingsname  , manager  , contact  , addtime  , memo ) values(#{buildingsid}  , #{buildingsname}   , #{manager}   , #{contact}   , #{addtime}   , #{memo} )
+	</insert>
+	<!-- 更新语句 DAO通过id调用此配置 -->
+		<update id="updateBuildings" parameterType="buildings">
+update buildings set  buildingsname=#{buildingsname}  , manager=#{manager}  , contact=#{contact}  , addtime=#{addtime}  , memo=#{memo}  where buildingsid=#{buildingsid}
+	</update>
+	<!-- 按主键删除 DAO通过id调用此配置 -->
+	<delete id="deleteBuildings" parameterType="String">
+		delete from buildings where buildingsid = #{buildingsid}
+	</delete>
+	<!-- 查询全部信息 DAO通过id调用此配置  -->
+	<select id="getAllBuildings" resultMap="buildingsMap">
+select a.*  from buildings a  where 1=1  order by buildingsid desc
+	</select>
+
+	<!-- 按主键查询 DAO通过id调用此配置  -->
+	<select id="getBuildingsById" parameterType="String" resultMap="buildingsMap">
+select a.*  from buildings a  where 1=1 and buildingsid=#{buildingsid} order by buildingsid desc
+	</select>
+	<!-- 按条件精确查询 DAO通过id调用此配置  -->
+	<select id="getBuildingsByCond" parameterType="buildings" resultMap="buildingsMap">
+select a.*  from buildings a  where 1=1 
+		<if test="buildingsname != null and '' != buildingsname">
+			and a.buildingsname = #{buildingsname}  
+		</if>
+		<if test="manager != null and '' != manager">
+			and a.manager = #{manager}  
+		</if>
+		<if test="contact != null and '' != contact">
+			and a.contact = #{contact}  
+		</if>
+		<if test="addtime != null and '' != addtime">
+			and a.addtime = #{addtime}  
+		</if>
+		<if test="memo != null and '' != memo">
+			and a.memo = #{memo}  
+		</if>
+	</select>
+	<!-- 按条件模糊查询 DAO通过id调用此配置  -->
+	<select id="getBuildingsByLike" parameterType="buildings" resultMap="buildingsMap">
+select a.*  from buildings a  where 1=1 
+		<if test="buildingsname != null and '' != buildingsname">
+			and a.buildingsname like CONCAT('%', CONCAT(#{buildingsname}, '%'))
+		</if>
+		<if test="manager != null and '' != manager">
+			and a.manager like CONCAT('%', CONCAT(#{manager}, '%'))
+		</if>
+		<if test="contact != null and '' != contact">
+			and a.contact like CONCAT('%', CONCAT(#{contact}, '%'))
+		</if>
+		<if test="addtime != null and '' != addtime">
+			and a.addtime like CONCAT('%', CONCAT(#{addtime}, '%'))
+		</if>
+		<if test="memo != null and '' != memo">
+			and a.memo like CONCAT('%', CONCAT(#{memo}, '%'))
+		</if>
+	</select>
+</mapper>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

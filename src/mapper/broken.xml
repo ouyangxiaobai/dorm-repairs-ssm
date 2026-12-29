@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>  
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" 
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- 配置Mabatis映射文件 -->
+<mapper namespace="com.dao.BrokenDAO">
+  <resultMap type="broken" id="brokenMap">
+    <id property="brokenid" column="brokenid" />
+    <result property="bno" column="bno" />
+    <result property="usersid" column="usersid" />
+    <result property="address" column="address" />
+    <result property="cateid" column="cateid" />
+    <result property="reason" column="reason" />
+    <result property="intro" column="intro" />
+    <result property="employid" column="employid" />
+    <result property="status" column="status" />
+    <result property="addtime" column="addtime" />
+    <result property="realname" column="realname" />
+    <result property="catename" column="catename" />
+    <result property="employname" column="employname" />
+  </resultMap>
+  <!-- 插入语句 DAO通过id调用此配置 -->
+  <insert id="insertBroken" parameterType="broken">
+    insert into broken(brokenid , bno , usersid , address , cateid , reason , intro , employid , status , addtime )
+    values(#{brokenid} , #{bno} , #{usersid} ,
+    #{address} , #{cateid} , #{reason} , #{intro} , #{employid} , #{status} , #{addtime} )
+  </insert>
+  <!-- 更新语句 DAO通过id调用此配置 -->
+  <update id="updateBroken" parameterType="broken">
+    update broken set bno=#{bno} , usersid=#{usersid} , address=#{address} , cateid=#{cateid} , reason=#{reason} ,
+    intro=#{intro} , employid=#{employid} ,
+    status=#{status} , addtime=#{addtime} where brokenid=#{brokenid}
+  </update>
+  <!-- 按主键删除 DAO通过id调用此配置 -->
+  <delete id="deleteBroken" parameterType="String">
+    delete from broken where brokenid = #{brokenid}
+  </delete>
+  <!-- 查询全部信息 DAO通过id调用此配置 -->
+  <select id="getAllBroken" resultMap="brokenMap">
+    select a.* , b.realname , c.catename , d.employname from broken a LEFT JOIN users b on a.usersid = b.usersid LEFT JOIN cate c on a.cateid = c.cateid LEFT JOIN
+    employ d on a.employid = d.employid where 1=1 order by brokenid desc
+  </select>
+
+  <!-- 按主键查询 DAO通过id调用此配置 -->
+  <select id="getBrokenById" parameterType="String" resultMap="brokenMap">
+    select a.* , b.realname , c.catename , d.employname from broken a LEFT JOIN users b on
+    a.usersid = b.usersid LEFT JOIN cate c on a.cateid = c.cateid LEFT JOIN employ d on a.employid = d.employid where 1=1 and brokenid=#{brokenid} order by
+    brokenid desc
+  </select>
+  <!-- 按条件精确查询 DAO通过id调用此配置 -->
+  <select id="getBrokenByCond" parameterType="broken" resultMap="brokenMap">
+    select a.* , b.realname , c.catename , d.employname from broken a LEFT JOIN users b on a.usersid = b.usersid LEFT JOIN cate c on a.cateid = c.cateid LEFT
+    JOIN employ d on a.employid = d.employid where 1=1
+    <if test="bno != null and '' != bno">
+      and a.bno = #{bno}
+    </if>
+    <if test="usersid != null and '' != usersid">
+      and a.usersid = #{usersid}
+    </if>
+    <if test="address != null and '' != address">
+      and a.address = #{address}
+    </if>
+    <if test="cateid != null and '' != cateid">
+      and a.cateid = #{cateid}
+    </if>
+    <if test="reason != null and '' != reason">
+      and a.reason = #{reason}
+    </if>
+    <if test="intro != null and '' != intro">
+      and a.intro = #{intro}
+    </if>
+    <if test="employid != null and '' != employid">
+      and a.employid = #{employid}
+    </if>
+    <if test="status != null and '' != status">
+      and a.status = #{status}
+    </if>
+    <if test="addtime != null and '' != addtime">
+      and a.addtime = #{addtime}
+    </if>
+  </select>
+  <!-- 按条件模糊查询 DAO通过id调用此配置 -->
+  <select id="getBrokenByLike" parameterType="broken" resultMap="brokenMap">
+    select a.* , b.realname , c.catename , d.employname from broken a LEFT JOIN users b on a.usersid = b.usersid LEFT JOIN cate c on a.cateid = c.cateid LEFT
+    JOIN employ d on a.employid = d.employid where 1=1
+    <if test="bno != null and '' != bno">
+      and a.bno like CONCAT('%', CONCAT(#{bno}, '%'))
+    </if>
+    <if test="usersid != null and '' != usersid">
+      and b.realname like CONCAT('%', CONCAT(#{usersid}, '%'))
+    </if>
+    <if test="address != null and '' != address">
+      and a.address like CONCAT('%', CONCAT(#{address}, '%'))
+    </if>
+    <if test="cateid != null and '' != cateid">
+      and c.catename like CONCAT('%', CONCAT(#{cateid}, '%'))
+    </if>
+    <if test="reason != null and '' != reason">
+      and a.reason like CONCAT('%', CONCAT(#{reason}, '%'))
+    </if>
+    <if test="intro != null and '' != intro">
+      and a.intro like CONCAT('%', CONCAT(#{intro}, '%'))
+    </if>
+    <if test="employid != null and '' != employid">
+      and d.employname like CONCAT('%', CONCAT(#{employid}, '%'))
+    </if>
+    <if test="status != null and '' != status">
+      and a.status like CONCAT('%', CONCAT(#{status}, '%'))
+    </if>
+    <if test="addtime != null and '' != addtime">
+      and a.addtime like CONCAT('%', CONCAT(#{addtime}, '%'))
+    </if>
+  </select>
+</mapper>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
